@@ -7,6 +7,8 @@ EXPOSE 8080
 FROM mcr.microsoft.com/dotnet/sdk:10.0-preview AS dev-env
 WORKDIR /src
 
+RUN apt-get update && apt-get install -y curl wget unzip procps && rm -rf /var/lib/apt/lists/*
+
 COPY *.csproj .
 RUN dotnet restore
 
