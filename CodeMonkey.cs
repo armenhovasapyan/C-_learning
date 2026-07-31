@@ -4,7 +4,7 @@ public class CodeMonkey
 {
     private const string YOUTUBE_URL = "https://www.youtube.com/watch?v=qZpMX8Re_2Q";
 
-    static void Main(string[] args)
+    static async Task Main(string[] args)
     {
         //Basic lessons
         WriteLines();
@@ -13,12 +13,12 @@ public class CodeMonkey
 
         //intermediat lessons
         WriteLines();
-        Intermediat.Lessons();
+        // Intermediat.Lessons();
         WriteLines();
 
         //Avenced lessons
         WriteLines();
-        // Advanced.Lessons();
+        await Advanced.Lessons();
         WriteLines();
     }
 

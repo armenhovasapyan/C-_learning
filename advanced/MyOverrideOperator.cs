@@ -1,0 +1,117 @@
+namespace DotNetDocker;
+
+public class MyOverrideOperator
+{
+    public static void Testing()
+    {
+        ResourceAmount resourceAmount1 = new ResourceAmount
+        {
+            resourceType = ResourceType.Wood,
+            amount = 5
+        };
+
+        ResourceAmount resourceAmount2 = new ResourceAmount
+        {
+            resourceType = ResourceType.Wood,
+            amount = 5
+        };
+
+        ResourceAmount resourceTotal = resourceAmount1 + resourceAmount2;
+        Console.WriteLine(resourceTotal);
+
+        Console.WriteLine(resourceAmount1 == resourceAmount2);
+        Console.WriteLine(resourceAmount1.Equals(resourceAmount2));
+        Console.WriteLine(resourceAmount1.GetHashCode() + " " + resourceAmount2.GetHashCode());
+
+        List<ResourceAmount> resourceAmounts = new List<ResourceAmount>{
+            new ResourceAmount()
+            {
+                resourceType = ResourceType.Gold,
+                amount = 10
+            }
+        };
+        Console.WriteLine(
+            resourceAmounts.Contains(new ResourceAmount
+            {
+                resourceType = ResourceType.Gold,
+                amount = 10
+            })
+        );
+
+    }
+
+    public enum ResourceType
+    {
+        Wood,
+        Gold
+    }
+
+    public class ResourceAmount: IEquatable<ResourceAmount>
+    {
+        public ResourceType resourceType;
+        public int amount;
+
+        public override string ToString()
+        {
+            return resourceType + " " + amount;
+        }
+
+        public static ResourceAmount operator +(ResourceAmount resourceAmountA, ResourceAmount resourceAmountB)
+        {
+            if(resourceAmountA.resourceType != resourceAmountB.resourceType)
+            {
+                throw new Exception();
+            }
+
+            return new ResourceAmount
+            {
+                resourceType = resourceAmountA.resourceType,
+                amount = resourceAmountA.amount + resourceAmountB.amount
+            };
+        }
+
+        public static bool operator ==(ResourceAmount resourceAmountA, ResourceAmount resourceAmountB)
+        {
+            return resourceAmountA.resourceType == resourceAmountB.resourceType
+            && resourceAmountA.amount == resourceAmountB.amount;
+        }
+
+        public static bool operator !=(ResourceAmount resourceAmountA, ResourceAmount resourceAmountB)
+        {
+            return !(resourceAmountA == resourceAmountB);
+        }
+
+        public override bool Equals(object? obj)
+        {
+            if (ReferenceEquals(this, obj))
+            {
+                return true;
+            }
+
+            if (ReferenceEquals(obj, null))
+            {
+                return false;
+            }
+
+            if(obj is ResourceAmount)
+            {
+                return this == (ResourceAmount) obj;
+            }
+            return false;
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(resourceType, amount);
+        }
+
+        public bool Equals(ResourceAmount? other)
+        {
+            if (ReferenceEquals(other, null))
+            {
+                return false;
+            }
+            return this == other;
+        }
+    }
+}
